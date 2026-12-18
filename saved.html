@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saved Questions | SSC VOCAB 2026 | THE SSC SCHOLARS OFFICIAL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/hub.css">
+<link rel="stylesheet" href="assets/saved.css">
+<link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+</head>
+<body>
+<div class="grain"></div>
+<div class="vignette"></div>
+
+<div id="app">
+  <header id="topbar">
+    <a class="brand" href="./" aria-label="THE SSC SCHOLARS OFFICIAL, Mock Test Hub">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text">THE SSC SCHOLARS OFFICIAL<span class="brand-dim"> // SAVED</span></span>
+    </a>
+    <div class="nav-btns">
+      <a class="chip-btn" href="important.html">Important<span id="otherCount"></span></a>
+      <button class="chip-btn" id="backupBtn" type="button">Backup</button>
+      <a class="chip-btn" href="index.html">Mock Hub</a>
+    </div>
+  </header>
+
+  <main id="viewport">
+    <section class="hero-wrap sv-hero">
+      <div class="eyebrow">Bookmarked questions</div>
+      <h1 class="hero-title">Saved <span class="dim">Questions</span></h1>
+      <p class="hero-sub">Questions you saved during a mock appear here, category-wise. Tap a question to solve it again or open the solution directly. Only the SUID and CUID of each question are stored in this browser, so it never fills up.</p>
+    </section>
+
+    <div class="eyebrow">Select saved questions</div>
+    <section class="picker" aria-label="Select saved questions">
+      <div class="field">
+        <span class="lbl" id="yearLbl">Year</span>
+        <div class="seg" id="yearSeg" role="group" aria-labelledby="yearLbl"></div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="selSubject">Category</label>
+        <select id="selSubject"></select>
+      </div>
+      <div class="field">
+        <label class="lbl" for="selChapter">Exam</label>
+        <select id="selChapter" disabled></select>
+      </div>
+    </section>
+
+    <div id="svNote" class="note" role="status"></div>
+
+    <div class="sv-export" id="svExport" hidden>
+      <button type="button" class="chip-btn" id="expCat"></button>
+      <button type="button" class="chip-btn" id="expAll"></button>
+    </div>
+
+    <section id="listView" hidden>
+      <h2 class="sv-list-title" id="listTitle"></h2>
+      <div class="sv-list" id="qList"></div>
+    </section>
+  </main>
+
+  <footer class="foot"><span>Only the SUID + CUID of saved questions live in this browser. Clearing site data or using another browser/device starts with an empty list (use Backup to move it).</span></footer>
+</div>
+
+<!-- viewer -->
+<div id="viewer" hidden>
+  <div class="v-bar">
+    <button type="button" class="v-btn" id="vClose">&larr; Back</button>
+    <div class="v-count" id="vCount"></div>
+    <select id="vLang" class="v-lang" hidden>
+      <option value="en">English</option><option value="hi">Hindi</option><option value="bi">EN + HI</option>
+    </select>
+    <button type="button" class="v-btn" id="vPrev">&lsaquo; Prev</button>
+    <button type="button" class="v-btn pri" id="vNext">Next &rsaquo;</button>
+  </div>
+  <div class="v-scroll">
+    <div class="v-card">
+      <div class="v-meta" id="vMeta"></div>
+      <div class="v-mock" id="vMock" style="display:none"></div>
+      <div id="vLoad" class="v-load">Loading question...</div>
+      <div id="vBody" hidden>
+        <div class="v-q" id="vQ"></div>
+        <div class="v-qimg" id="vQImg"></div>
+        <div class="v-opts" id="vOpts"></div>
+        <div class="v-fb" id="vFb"></div>
+        <div class="v-expl" id="vExpl" hidden></div>
+      </div>
+      <div class="v-tools">
+        <button type="button" class="v-tool" id="tSol">Show solution</button>
+        <button type="button" class="v-tool" id="tReset">Try again</button>
+        <button type="button" class="v-tool danger" id="tRemove">Remove from Saved</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="sv-toast" id="svToast"></div>
+
+<script src="assets/vendor/katex/katex.min.js"></script>
+<script src="assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script src="assets/config.js"></script>
+<script src="assets/common.js"></script>
+<script>window.LIST_KIND = "saved";</script>
+<script src="assets/saved.js"></script>
+<script src="assets/backup.js"></script>
+</body>
+</html>

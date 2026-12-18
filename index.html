@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SSC VOCAB 2026 // MOCK TEST HUB | THE SSC SCHOLARS OFFICIAL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#000000; --panel:#0a0a0a; --panel-2:#111111; --panel-3:#161616;
+  --white:#ffffff; --text:#f2f2f2; --text-dim:#9a9a9a; --text-faint:#5c5c5c;
+  --border:rgba(255,255,255,0.12); --border-strong:rgba(255,255,255,0.4); --border-hover:rgba(255,255,255,0.55);
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg); color:var(--text); font-family:'Inter',sans-serif; min-height:100vh; position:relative; overflow-x:hidden;}
+::selection{background:var(--white); color:#000;}
+::-webkit-scrollbar{width:8px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:#2a2a2a; border-radius:5px;}
+::-webkit-scrollbar-thumb:hover{background:#3a3a3a;}
+a{color:inherit; text-decoration:none;}
+body::before{content:''; position:fixed; inset:0; z-index:0; pointer-events:none;
+  background:radial-gradient(ellipse 1100px 700px at 50% -10%, rgba(255,255,255,0.05), transparent 60%);}
+.grain{position:fixed; inset:0; z-index:1; pointer-events:none; opacity:0.035; mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+.vignette{position:fixed; inset:0; z-index:1; pointer-events:none; box-shadow:inset 0 0 200px rgba(0,0,0,0.8);}
+
+#app{position:relative; z-index:5; min-height:100vh; display:flex; flex-direction:column;}
+#topbar{display:flex; align-items:center; justify-content:space-between; padding:20px clamp(18px,4vw,44px);
+  border-bottom:1px solid var(--border); background:rgba(0,0,0,0.7); backdrop-filter:blur(14px); position:sticky; top:0; z-index:30;}
+.brand{display:flex; align-items:center; gap:11px; cursor:pointer; user-select:none;}
+.brand-mark{width:26px; height:26px; border:1.5px solid var(--white); border-radius:6px; display:flex; align-items:center; justify-content:center;}
+.brand-mark::after{content:'S'; font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:13px; color:var(--white);}
+.brand-text{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:17px; letter-spacing:1px; color:var(--text);}
+.brand-text span{color:var(--text-faint);}
+.chip-btn{font-family:'JetBrains Mono',monospace; font-weight:500; font-size:11.5px; letter-spacing:1.5px; color:var(--text-dim);
+  background:transparent; border:1px solid var(--border); padding:10px 18px; border-radius:6px; cursor:pointer; text-transform:uppercase; transition:all .2s ease;}
+.chip-btn:hover{border-color:var(--border-hover); color:var(--white); background:rgba(255,255,255,0.04);}
+
+main#viewport{flex:1; padding:clamp(20px,4vw,50px) clamp(16px,4vw,28px) 90px; max-width:1200px; width:100%; margin:0 auto;}
+.view{display:none;}
+.view.active{display:block; animation:viewin .4s ease;}
+@keyframes viewin{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);}}
+
+.eyebrow{font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--text-faint); letter-spacing:3.5px; text-transform:uppercase; margin-bottom:16px; display:flex; align-items:center; gap:10px;}
+.eyebrow::before{content:''; width:20px; height:1px; background:var(--text-faint);}
+.hero-title{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:clamp(30px,5.4vw,50px); letter-spacing:-1px; line-height:1.1; color:var(--white);}
+.hero-title .dim{color:var(--text-faint);}
+.hero-sub{color:var(--text-dim); font-size:15px; letter-spacing:0.1px; margin-top:16px; max-width:600px; line-height:1.65;}
+.hero-wrap{padding:20px 0 8px; border-bottom:1px solid var(--border); margin-bottom:46px; padding-bottom:34px;}
+
+.cat-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1px; background:var(--border); border:1px solid var(--border);}
+.cat-card{position:relative; cursor:pointer; background:var(--bg); transition:background .2s ease; display:block;}
+.cat-card:hover{background:var(--panel-2);}
+.cat-card-inner{position:relative; padding:32px 28px; height:100%;}
+.cat-icon-wrap{width:48px; height:48px; border-radius:10px; display:flex; align-items:center; justify-content:center; border:1px solid var(--border); transition:border-color .2s ease;}
+.cat-card:hover .cat-icon-wrap{border-color:var(--border-hover);}
+.cat-icon-wrap svg{width:24px; height:24px;}
+.cat-code{font-family:'JetBrains Mono',monospace; font-weight:700; font-size:15px; letter-spacing:1px; color:var(--white);}
+.cat-title{font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:19px; margin-top:20px; letter-spacing:-0.2px;}
+.cat-sub{color:var(--text-faint); font-size:11.5px; margin-top:6px; font-family:'JetBrains Mono',monospace; letter-spacing:1px; line-height:1.5;}
+.cat-stats{display:flex; gap:1px; margin-top:24px; background:var(--border);}
+.stat-pill{flex:1; background:var(--panel); padding:11px 8px; text-align:center;}
+.stat-pill b{display:block; font-family:'JetBrains Mono',monospace; font-size:15px; color:var(--white); font-weight:600;}
+.stat-pill span{font-size:9px; color:var(--text-faint); letter-spacing:1.5px; text-transform:uppercase;}
+.cat-cta{margin-top:22px; display:flex; align-items:center; gap:8px; font-family:'JetBrains Mono',monospace; font-size:10.5px; color:var(--text-faint); letter-spacing:1.5px; text-transform:uppercase; transition:all .2s ease;}
+.cat-card:hover .cat-cta{color:var(--white); gap:12px;}
+
+.back-link{display:inline-flex; align-items:center; gap:8px; color:var(--text-dim); font-size:11.5px; cursor:pointer; margin-bottom:26px; letter-spacing:1.5px; text-transform:uppercase; font-weight:500; transition:color .2s ease; font-family:'JetBrains Mono',monospace; background:none; border:none;}
+.back-link:hover{color:var(--white);}
+
+.crumbs{font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:1.5px; text-transform:uppercase; color:var(--text-faint); margin-bottom:16px;}
+.crumbs b{color:var(--text-dim); font-weight:500;}
+
+.shift-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:1px; background:var(--border); border:1px solid var(--border); margin-top:34px;}
+.shift-card{background:var(--bg); padding:22px; cursor:pointer; transition:background .2s ease; position:relative; display:block;}
+.shift-card:hover{background:var(--panel-2);}
+.shift-set{font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-faint); letter-spacing:2px; text-transform:uppercase;}
+.shift-name{font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:18px; margin-top:10px; letter-spacing:-0.2px;}
+.shift-date{font-size:11.5px; color:var(--text-dim); margin-top:8px; font-family:'JetBrains Mono',monospace; letter-spacing:0.5px;}
+.shift-cta{margin-top:16px; display:flex; align-items:center; gap:7px; font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-faint); letter-spacing:1.5px; text-transform:uppercase; transition:all .2s ease;}
+.shift-card:hover .shift-cta{color:var(--white); gap:11px;}
+
+.empty{margin-top:34px; border:1px dashed var(--border-strong); padding:56px 24px; text-align:center;}
+.empty b{display:block; font-family:'Space Grotesk',sans-serif; font-size:20px; color:var(--white); font-weight:600;}
+.empty span{display:block; margin-top:10px; font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:1.5px; text-transform:uppercase; color:var(--text-faint);}
+
+@media (prefers-reduced-motion:reduce){*{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}}
+
+/* ---- added: nav buttons, status, filter, attempts ---- */
+.nav-btns{display:flex; gap:8px; align-items:center; flex-wrap:wrap; justify-content:flex-end;}
+a.chip-btn{display:inline-block;}
+.shift-card{padding:0; display:flex; flex-direction:column;}
+.shift-link{display:block; padding:22px 22px 16px; flex:1;}
+.shift-info{font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-faint); letter-spacing:1.2px; margin-top:12px; text-transform:uppercase;}
+.shift-status{margin-top:12px; font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.6px; color:var(--text-faint);}
+.shift-status.done{color:#7fe0ae;}
+.shift-status.progress{color:#ffd37a;}
+.shift-card:hover .shift-cta{color:var(--white); gap:11px;}
+.shift-card select{width:calc(100% - 44px); margin:0 22px 18px; background:var(--panel); color:var(--text-dim); border:1px solid var(--border); border-radius:6px; padding:8px 10px; font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:.8px; cursor:pointer;}
+.shift-card select:hover{border-color:var(--border-hover); color:var(--white);}
+.shift-card select option{background:#0a0a0a; color:var(--text);}
+.list-tools{display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between; margin-top:26px;}
+.seg{display:inline-flex; border:1px solid var(--border); border-radius:6px; padding:3px; gap:3px; background:var(--panel);}
+.seg button{font-family:'JetBrains Mono',monospace; font-size:11.5px; letter-spacing:1.2px; font-weight:500; color:var(--text-dim); background:transparent; border:0; border-radius:4px; padding:9px 15px; cursor:pointer; transition:color .2s ease, background .2s ease; text-transform:uppercase;}
+.seg button:hover:not([aria-pressed="true"]){color:var(--white); background:rgba(255,255,255,0.05);}
+.seg button[aria-pressed="true"]{background:var(--white); color:#000; font-weight:700;}
+.list-rule{font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:1.3px; color:var(--text-faint); text-transform:uppercase;}
+.empty.err{border-style:solid;}
+@media (max-width:560px){ #topbar{flex-wrap:wrap; gap:12px;} .brand-text{font-size:15px;} }
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<div class="vignette"></div>
+
+<div id="app">
+  <header id="topbar">
+    <div class="brand" onclick="go('')">
+      <div class="brand-mark"></div>
+      <div class="brand-text">SSC VOCAB<span> // 2026</span></div>
+    </div>
+    <div class="nav-btns">
+      <button class="chip-btn" onclick="go('')">Home</button>
+      <a class="chip-btn" href="saved.html">Saved<span id="savedCount"></span></a>
+      <a class="chip-btn" href="important.html">Important<span id="impCount"></span></a>
+      <button class="chip-btn" id="backupBtn" type="button">Backup</button>
+    </div>
+  </header>
+
+  <main id="viewport">
+    <!-- HOME -->
+    <section id="view-home" class="view active">
+      <div class="hero-wrap">
+        <div class="eyebrow">SSC VOCAB 2026 // Mock tests</div>
+        <h1 class="hero-title">SSC Vocab 2026 <span class="dim">Mock Test Hub</span></h1>
+        <p class="hero-sub" id="heroSub">Vocabulary PYQs of CGL, CPO, GD, Phase and Steno: Synonym, Antonym, Idioms, One Word Substitution, Spelling, Fixed Preposition, Phrasal Verb, Homonym and Homophone. Sets of about 25 questions, +2 for a right answer, -0.5 negative marking, 36 seconds per question.</p>
+      </div>
+      <div class="eyebrow">Select test type</div>
+      <div class="cat-grid" id="homeGrid"></div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section id="view-subjects" class="view">
+      <button class="back-link" onclick="go('')">&larr; Back to home</button>
+      <div class="eyebrow">Category tests</div>
+      <h1 class="hero-title" style="font-size:clamp(24px,4vw,34px);">Category Tests &mdash; Select Category</h1>
+      <p class="hero-sub" id="subSub"></p>
+      <div style="margin-top:34px" class="cat-grid" id="subjectGrid"></div>
+    </section>
+
+    <!-- TEST LIST (used by Mixed and by each category) -->
+    <section id="view-list" class="view">
+      <button class="back-link" id="listBack">&larr; Back</button>
+      <div class="crumbs" id="listCrumbs"></div>
+      <h1 class="hero-title" style="font-size:clamp(24px,4vw,34px);" id="listTitle"></h1>
+      <p class="hero-sub" id="listSub"></p>
+      <div class="list-tools"><div class="seg" id="filterSeg" role="group" aria-label="Filter tests"></div><div class="list-rule" id="listRule"></div></div>
+      <div id="listBody"></div>
+    </section>
+  </main>
+</div>
+
+<script src="assets/config.js"></script>
+<script src="assets/common.js"></script>
+<script>
+/* ============ DATA ============
+   data/index.js (made by tools/build_data.py) lists every test set as a list of CUIDs; the questions themselves live
+   in data/vocab/<CODE>.js and are only loaded when a test (or the Saved / Important page) needs them.
+   Category set : test.html?y=2026&s=SN&id=SN-01
+   Mixed set    : test.html?y=2026&s=MIX&id=MIX-01      */
+const H = window.HubCommon, CFG = window.HUB_CONFIG, YEAR = CFG.year;
+let TESTS = [];          // manifest entries
+let CATS = [];           // manifest categories (counts)
+let META = {};           // {marking, total, secPerQ}
+let LOAD_ERR = null;
+
+const MIX = CFG.mix.key;
+const SUBJECT_ORDER = CFG.subjects.map(s=>s.key);
+const SUBJECTS = {};
+CFG.subjects.forEach(s=>{ SUBJECTS[s.key] = {key:s.key, label:s.label, sub:s.sub}; });
+
+const mixTests = () => TESTS.filter(t=>t.cat===MIX);
+const catTests = code => TESTS.filter(t=>t.cat===code);
+const catCount = code => { const c = CATS.find(x=>x.code===code); return c ? c.count : 0; };
+
+const ICON_MIX = `<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg>`;
+const ICON_CATS = `<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>`;
+
+const HOME_CARDS = [
+  {key:'mixed', label:'Mixed Vocab Tests', sub:'All categories mixed \u2022 ~25 questions \u2022 15 min',
+   icon:ICON_MIX, count:()=>mixTests().length, unit:'Tests', cta:'Open mixed tests',
+   extra:()=>({n:META.total||0, unit:'Questions'})},
+  {key:'categories', label:'Category Tests', sub:'Category-wise \u2022 ~25 questions \u2022 15 min',
+   icon:ICON_CATS, count:()=>TESTS.length-mixTests().length, unit:'Tests', cta:'Open category tests',
+   extra:()=>({n:SUBJECT_ORDER.length, unit:'Categories'})}
+];
+
+const pad = n => String(n).padStart(2,'0');
+const esc = s => String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const mmss = sec => { sec = Math.max(0, Math.round(sec||0)); return Math.floor(sec/60)+':'+pad(sec%60); };
+
+function switchView(id){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+function testUrl(subjKey, id, extra){
+  return 'test.html?y='+encodeURIComponent(YEAR)+'&s='+encodeURIComponent(subjKey)+'&id='+encodeURIComponent(id)+(extra||'');
+}
+
+/* ============ ROUTING (hash based, works on GitHub Pages) ============
+   #/                  home
+   #/mixed             mixed tests list
+   #/categories        category cards
+   #/categories/SN     tests of that category */
+function go(path){ location.hash = path ? '#/'+path : '#/'; }
+let FILTER = 'all';
+function route(){
+  const [a, b] = location.hash.replace(/^#\/?/,'').split('/').filter(Boolean);
+  if(a === 'mixed') return renderList('mixed');
+  if(a === 'categories' && b && SUBJECTS[b]) return renderList('categories', b);
+  if(a === 'categories') return renderSubjects();
+  renderHome();
+}
+function showLoadState(){
+  if(TESTS.length || !LOAD_ERR) return false;
+  const d = H.describeError(LOAD_ERR);
+  const box = `<div class="empty err" style="grid-column:1/-1"><b>${esc(d.msg)}</b><span>${esc(d.sub)}</span></div>`;
+  document.getElementById('homeGrid').innerHTML = box;
+  document.getElementById('subjectGrid').innerHTML = box;
+  document.getElementById('listBody').innerHTML = box;
+  return true;
+}
+
+/* ============ HOME ============ */
+function renderHome(){
+  document.getElementById('homeGrid').innerHTML = HOME_CARDS.map(c=>{
+    const ex = c.extra();
+    const stats = `<div class="stat-pill"><b>${ex.n}</b><span>${ex.unit}</span></div><div class="stat-pill"><b>${c.count()}</b><span>${c.unit}</span></div>`;
+    return `
+      <a class="cat-card" href="#/${c.key}">
+        <div class="cat-card-inner">
+          <div class="cat-icon-wrap">${c.icon}</div>
+          <div class="cat-title">${c.label}</div>
+          <div class="cat-sub">${c.sub}</div>
+          <div class="cat-stats">${stats}</div>
+          <div class="cat-cta">${c.cta} &rarr;</div>
+        </div>
+      </a>`;
+  }).join('');
+  if(!TESTS.length) showLoadState();
+  switchView('view-home');
+}
+
+/* ============ CATEGORIES ============ */
+function renderSubjects(){
+  document.getElementById('subSub').textContent = 'Choose a vocabulary category to see its tests.';
+  document.getElementById('subjectGrid').innerHTML = SUBJECT_ORDER.map(code=>{
+    const s = SUBJECTS[code], list = catTests(code);
+    const done = list.filter(t=>{ const st = H.readStatus(YEAR, code, t.id); return st && st.kind==='done'; }).length;
+    return `
+      <a class="cat-card" href="#/categories/${code}">
+        <div class="cat-card-inner">
+          <div class="cat-icon-wrap"><span class="cat-code">${code}</span></div>
+          <div class="cat-title">${esc(s.label)}</div>
+          <div class="cat-sub">${esc(s.sub)}</div>
+          <div class="cat-stats">
+            <div class="stat-pill"><b>${catCount(code)}</b><span>Questions</span></div>
+            <div class="stat-pill"><b>${list.length}</b><span>Tests</span></div>
+            <div class="stat-pill"><b>${done}</b><span>Attempted</span></div>
+          </div>
+          <div class="cat-cta">Open category &rarr;</div>
+        </div>
+      </a>`;
+  }).join('');
+  if(!TESTS.length) showLoadState();
+  switchView('view-subjects');
+}
+
+/* ============ TEST LIST ============ */
+function renderList(kind, code){
+  const isMix = kind === 'mixed';
+  const subjKey = isMix ? MIX : code;
+  const title = isMix ? CFG.mix.label : SUBJECTS[code].label;
+  const list = isMix ? mixTests() : catTests(code);
+
+  document.getElementById('listBack').onclick = ()=> go(isMix ? '' : 'categories');
+  document.getElementById('listBack').innerHTML = isMix ? '&larr; Back to home' : '&larr; Back to categories';
+  document.getElementById('listCrumbs').innerHTML = isMix ? '<b>MIXED TESTS</b>' : `<b>CATEGORY TESTS</b> / <b>${esc(title.toUpperCase())}</b>`;
+  document.getElementById('listTitle').textContent = `${title} \u2014 Select Test`;
+  const qn = list.reduce((a,t)=>a+t.count,0);
+  document.getElementById('listSub').textContent = list.length ? `${list.length} test${list.length>1?'s':''} \u2022 ${qn} questions.` : '';
+
+  const mk = META.marking || {correct:2, negative:0.5};
+  const top = list.reduce((m,t)=> t.count>m.count ? t : m, list[0] || {count:0, seconds:0});
+  document.getElementById('listRule').textContent = list.length
+    ? `up to ${top.count} Q \u2022 ${Math.round(top.seconds/60)} min \u2022 +${mk.correct} / -${mk.negative}` : '';
+
+  const seg = document.getElementById('filterSeg');
+  seg.innerHTML = [['all','All'],['new','Not attempted'],['done','Attempted']].map(f=>
+    `<button type="button" data-f="${f[0]}" aria-pressed="${FILTER===f[0]}">${f[1]}</button>`).join('');
+  seg.querySelectorAll('button').forEach(b=> b.onclick = ()=>{ FILTER = b.dataset.f; renderList(kind, code); });
+
+  const body = document.getElementById('listBody');
+  if(!list.length){ if(!showLoadState()) body.innerHTML = `<div class="empty"><b>No tests added yet</b><span>New tests will appear here soon</span></div>`; switchView('view-list'); return; }
+
+  const rows = list.map(t=>({t, no:t.no, st:H.readStatus(YEAR, subjKey, t.id)}))
+    .filter(r=> FILTER==='all' || (FILTER==='done' ? (r.st && r.st.kind==='done') : !(r.st && r.st.kind==='done')));
+
+  body.innerHTML = rows.length ? `<div class="shift-grid">${rows.map(r=>{
+      const t = r.t, st = r.st, sum = H.summaryOf(t, META.marking);
+      let stat, cta, extra = '';
+      if(st && st.kind==='done'){ stat = `<div class="shift-status done">Scored ${st.score} / ${st.max}</div>`; cta = 'Start new test'; extra = '&new=1'; }
+      else if(st && st.kind==='progress'){
+        stat = `<div class="shift-status progress">In progress \u2022 ${mmss(st.left)} left</div>`; cta = 'Resume test';
+      } else { stat = `<div class="shift-status">Not attempted</div>`; cta = 'Start test'; }
+      const atts = H.getAttempts(YEAR, subjKey, t.id);
+      const sel = atts.length ? `<select class="att-sel" data-id="${esc(t.id)}" aria-label="Review a past attempt"><option value="">Attempts (${atts.length})</option>${
+        atts.map((a,k)=>`<option value="${esc(a.id)}">Attempt ${k+1} \u2013 ${esc(H.fmtAttemptDate(a.at))}</option>`).join('')}</select>` : '';
+      const meta = isMix ? 'All categories mixed' : `${t.from} \u2013 ${t.to}`;
+      return `
+        <div class="shift-card">
+          <a class="shift-link" href="${testUrl(subjKey, t.id, extra)}" target="_blank" rel="noopener">
+            <div class="shift-set">Set ${pad(r.no)}</div>
+            <div class="shift-name">${esc(t.title)}</div>
+            <div class="shift-date">${esc(meta)}</div>
+            <div class="shift-info">${sum.questions} Q \u2022 ${Math.round(sum.seconds/60)} min \u2022 ${sum.marks} marks</div>
+            ${stat}
+            <div class="shift-cta">${cta} &rarr;</div>
+          </a>${sel}
+        </div>`;
+    }).join('')}</div>`
+    : `<div class="empty"><b>Nothing here</b><span>No tests match this filter</span></div>`;
+
+  body.querySelectorAll('select.att-sel').forEach(sel=> sel.addEventListener('change', function(){
+    const id = this.value, tid = this.dataset.id; this.value = ''; if(!id) return;
+    const u = testUrl(subjKey, tid, '&attempt='+encodeURIComponent(id));
+    const w = window.open(u, '_blank', 'noopener'); if(!w) location.href = u;
+  }));
+  switchView('view-list');
+}
+
+function markCounts(){
+  const a = H.countMarks('saved'), b = H.countMarks('imp');
+  const s = document.getElementById('savedCount'), i = document.getElementById('impCount');
+  if(s) s.textContent = a ? ' ('+a+')' : '';
+  if(i) i.textContent = b ? ' ('+b+')' : '';
+}
+function refresh(){ markCounts(); if(TESTS.length) route(); }
+
+window.addEventListener('hashchange', route);
+window.addEventListener('focus', refresh);
+window.addEventListener('storage', refresh);
+document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) refresh(); });
+markCounts();
+route();
+H.loadIndex().then(idx=>{ TESTS = idx.tests || []; CATS = idx.cats || []; META = {marking: idx.marking, total: idx.total, secPerQ: idx.secPerQ}; route(); })
+  .catch(e=>{ LOAD_ERR = e; route(); });
+</script>
+<script src="assets/backup.js"></script>
+</body>
+</html>
